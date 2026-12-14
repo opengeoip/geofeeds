@@ -124,12 +124,6 @@ jobs:
           path: data
           key: data-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: data-
-      # ftp.afrinic.net refuses the runners for days, and the cache never had a copy to fall back on.
-      - name: Seed the AFRINIC dump
-        run: |
-          if [ ! -f data/rpsl-afrinic.gz ]; then
-            gh release download seed-afrinic --repo "${GITHUB_REPOSITORY}" --dir data --pattern 'rpsl-afrinic.gz*'
-          fi
       - name: Build the catalog
         run: |
           mkdir -p dist
