@@ -5,7 +5,7 @@
 
 The list of IP geolocation feeds ([RFC 8805](https://www.rfc-editor.org/rfc/rfc8805)) that [geoip-builder](https://github.com/opengeoip/geoip-builder) uses.
 
-Every day, the catalog is rebuilt from the latest registry dumps of RIPE NCC, APNIC, AFRINIC and LACNIC and from ARIN's geofeed references, then merged with [`manual.csv`](manual.csv) and with the geofeeds of [`operators`](operators). When it changes, a new release is published with `geofeeds.csv`:
+Every day, the catalog is rebuilt from the latest registry dumps of RIPE NCC, APNIC, AFRINIC and LACNIC and from ARIN's geofeed references, then merged with [`manual.csv`](manual.csv) and with the geofeeds in [`feeds`](feeds). When it changes, a new release is published with `geofeeds.csv`:
 
 ```
 https://github.com/opengeoip/geofeeds/releases/latest/download/geofeeds.csv
@@ -18,9 +18,9 @@ https://github.com/opengeoip/geofeeds/releases/latest/download/geofeeds.csv
 | Column | Content |
 |---|---|
 | `url` | the geofeed |
-| `network` | the prefix of the registry object referencing it ([RFC 9632](https://www.rfc-editor.org/rfc/rfc9632)), empty for a geofeed from `manual.csv` or `operators` |
+| `network` | the prefix of the registry object referencing it ([RFC 9632](https://www.rfc-editor.org/rfc/rfc9632)), empty for a geofeed from `manual.csv` or `feeds` |
 | `source` | `afrinic`, `apnic`, `arin`, `lacnic`, `ripencc`, or `manual` |
-| `asn` | for a geofeed from `manual.csv` or `operators`, the ASes of its publisher, separated by spaces |
+| `asn` | for a geofeed from `manual.csv` or `feeds`, the ASes of its publisher, separated by spaces |
 
 ## Adding a geofeed
 
@@ -34,13 +34,13 @@ Its entries are only trusted for prefixes announced in BGP by these ASes. List o
 
 ## Operators without a geofeed
 
-Some operators publish their address ranges by region but no geofeed, as Oracle Cloud and Microsoft Azure do. Every day, [geofeed-builder](https://github.com/opengeoip/geofeed-builder) turns their range files into the geofeeds of [`operators`](operators):
+Some operators publish their address ranges by region but no geofeed, as Oracle Cloud and Microsoft Azure do. Every day, [geofeed-builder](https://github.com/opengeoip/geofeed-builder) turns their range files into the geofeeds in [`feeds`](feeds):
 
 ```
-https://raw.githubusercontent.com/opengeoip/geofeeds/main/operators/oracle.csv
+https://raw.githubusercontent.com/opengeoip/geofeeds/main/feeds/oracle.csv
 ```
 
-They enter the catalog like the geofeeds of `manual.csv`, with the ASes that [`operators/index.csv`](operators/index.csv) lists.
+They enter the catalog like the geofeeds of `manual.csv`, with the ASes that [`feeds/index.csv`](feeds/index.csv) lists.
 
 These files are generated, so a change made by hand is lost at the next run. The definition of each operator is in geofeed-builder, which [documents](https://github.com/opengeoip/geofeed-builder/blob/main/docs/definitions.md) how to add an operator or a region.
 
