@@ -5,7 +5,7 @@
 
 The list of IP geolocation feeds ([RFC 8805](https://www.rfc-editor.org/rfc/rfc8805)) that [geoip-builder](https://github.com/opengeoip/geoip-builder) uses.
 
-Every day, the catalog is rebuilt from the latest registry dumps of RIPE NCC, APNIC, AFRINIC and LACNIC and from ARIN's geofeed references, then merged with [`manual.csv`](manual.csv) and with the geofeeds generated from [`operators`](operators). When it changes, a new release is published with `geofeeds.csv`:
+Every day, the catalog is rebuilt from the latest registry dumps of RIPE NCC, APNIC, AFRINIC and LACNIC and from ARIN's geofeed references, then merged with [`manual.csv`](manual.csv) and with the geofeeds of [`operators`](operators). When it changes, a new release is published with `geofeeds.csv`:
 
 ```
 https://github.com/opengeoip/geofeeds/releases/latest/download/geofeeds.csv
@@ -34,17 +34,17 @@ Its entries are only trusted for prefixes announced in BGP by these ASes. List o
 
 ## Operators without a geofeed
 
-Some operators publish their address ranges by region but no geofeed, as Oracle Cloud and Microsoft Azure do. Each of them has a definition in [`operators`](operators). Every day, [geofeed-builder](https://github.com/opengeoip/geofeed-builder) turns their range files into geofeeds on the [`feeds`](https://github.com/opengeoip/geofeeds/tree/feeds) branch:
+Some operators publish their address ranges by region but no geofeed, as Oracle Cloud and Microsoft Azure do. Every day, [geofeed-builder](https://github.com/opengeoip/geofeed-builder) turns their range files into the geofeeds of [`operators`](operators):
 
 ```
-https://raw.githubusercontent.com/opengeoip/geofeeds/feeds/oracle.csv
+https://raw.githubusercontent.com/opengeoip/geofeeds/main/operators/oracle.csv
 ```
 
-They enter the catalog like the geofeeds of `manual.csv`, with the ASes of their definition.
+They enter the catalog like the geofeeds of `manual.csv`, with the ASes that [`operators/index.csv`](operators/index.csv) lists.
 
-To add an operator, open a pull request with its definition, in the [format geofeed-builder documents](https://github.com/opengeoip/geofeed-builder/blob/main/docs/definitions.md). The CI generates the geofeed from the operator's file before the merge.
+These files are generated, so a change made by hand is lost at the next run. The definition of each operator is in geofeed-builder, which [documents](https://github.com/opengeoip/geofeed-builder/blob/main/docs/definitions.md) how to add an operator or a region.
 
-A definition says in which country each region of the operator is. When the operator opens a region, its prefixes stay out of the geofeed until the definition has it, and the workflow opens an issue that names it.
+When an operator opens a region, its prefixes stay out of the geofeed until its definition has the region, and the workflow opens an issue that names it.
 
 ## License
 
