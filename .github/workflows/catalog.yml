@@ -124,6 +124,8 @@ jobs:
           path: data
           key: data-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: data-
+      - name: Refresh the AFRINIC dump
+        run: gh release download seed-afrinic --repo "${GITHUB_REPOSITORY}" --dir data --pattern 'rpsl-afrinic.gz*' --clobber
       - name: Build the catalog
         run: |
           mkdir -p dist
