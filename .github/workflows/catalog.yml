@@ -124,6 +124,8 @@ jobs:
           path: data
           key: data-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: data-
+      - name: Refresh the AFRINIC dump
+        run: gh release download seed-afrinic --repo "${GITHUB_REPOSITORY}" --dir data --pattern 'rpsl-afrinic.gz*' --clobber
       - name: Build the catalog
         run: |
           mkdir -p dist
@@ -132,7 +134,7 @@ jobs:
           if [ -f feeds/index.csv ]; then
             tail -n +2 feeds/index.csv >> "${manual}"
           fi
-          tool/geoip-builder discover --fetch --data-dir data --manual "${manual}" --output dist/geofeeds.csv
+          tool/geoip-builder discover --fetch --max-stale-days 7 --data-dir data --manual "${manual}" --output dist/geofeeds.csv
           tool/geoip-builder check-catalog dist/geofeeds.csv
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: always()
